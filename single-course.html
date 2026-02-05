@@ -1,0 +1,674 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Single Course - EduuSpark</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Top info bar -->
+  <div class="topbar text-white py-2">
+    <div class="container-fluid px-4 d-flex align-items-center justify-content-between">
+      <div class="d-flex align-items-center gap-4">
+        <a class="topbar-link d-flex align-items-center gap-2" href="mailto:info@EduuSpark.com"><i class="bi bi-envelope"></i><span>info@EduuSpark.com</span></a>
+        <a class="topbar-link d-flex align-items-center gap-2" href="tel:+61012012445"><i class="bi bi-telephone"></i><span>+61 012 012 445</span></a>
+      </div>
+
+      <div class="d-flex align-items-center gap-4">
+        <div class="dropdown">
+          <button class="btn btn-sm text-white dropdown-toggle d-flex align-items-center gap-2" data-bs-toggle="dropdown" type="button">
+            <span class="flag flag-us"></span>
+            English
+          </button>
+          <ul class="dropdown-menu dropdown-menu-end">
+            <li><a class="dropdown-item" href="#"><span class="flag flag-sa me-2"></span>Arabic</a></li>
+            <li><a class="dropdown-item" href="#"><span class="flag flag-il me-2"></span>Hebrew</a></li>
+          </ul>
+        </div>
+        <button class="theme-toggle" type="button" aria-label="Toggle theme">
+          <i class="bi bi-sun-fill icon-sun"></i>
+          <i class="bi bi-moon-stars-fill icon-moon"></i>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main nav -->
+  <nav class="navbar navbar-expand-lg bg-white py-3 sticky-top main-nav">
+    <div class="container-fluid px-4">
+      <a class="navbar-brand d-flex align-items-center gap-2" href="index.html">
+        <div class="logo-mark"></div>
+        <span class="logo-text">EduuSpark</span>
+      </a>
+
+      <div class="d-flex align-items-center gap-2 ms-auto d-lg-none">
+  <button class="icon-btn nav-search-btn js-open-search" type="button"><i class="bi bi-search"></i></button>
+  <button class="navbar-toggler" type="button" data-bs-toggle="offcanvas" data-bs-target="#mainNav">
+    <span class="navbar-toggler-icon"></span>
+  </button>
+</div>
+
+      <div class="offcanvas offcanvas-end offcanvas-lg" tabindex="-1" id="mainNav" aria-labelledby="mainNavLabel">
+        <div class="offcanvas-header d-lg-none">
+          <h5 class="offcanvas-title" id="mainNavLabel">EduuSpark</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+        </div>
+        <div class="offcanvas-body d-lg-flex align-items-center">
+        <div class="d-none d-lg-flex align-items-center gap-2 me-4">
+          <div class="dropdown category-dropdown">
+            <button class="btn btn-category dropdown-toggle" type="button" data-bs-toggle="dropdown">
+              <i class="bi bi-grid-3x3-gap me-2"></i>
+              Category
+            </button>
+            <div class="dropdown-menu category-menu p-4">
+              <div class="category-grid">
+                <a class="category-item" href="#">
+                  <span class="category-icon bg-purple"><i class="bi bi-code-slash"></i></span>
+                  <div>
+                    <strong>Development</strong>
+                    <span>130+ Courses</span>
+                  </div>
+                </a>
+                <a class="category-item" href="#">
+                  <span class="category-icon bg-amber"><i class="bi bi-megaphone"></i></span>
+                  <div>
+                    <strong>Marketing</strong>
+                    <span>130+ Courses</span>
+                  </div>
+                </a>
+                <a class="category-item" href="#">
+                  <span class="category-icon bg-coral"><i class="bi bi-book"></i></span>
+                  <div>
+                    <strong>Academics</strong>
+                    <span>130+ Courses</span>
+                  </div>
+                </a>
+                <a class="category-item" href="#">
+                  <span class="category-icon bg-blue"><i class="bi bi-music-note-beamed"></i></span>
+                  <div>
+                    <strong>Music</strong>
+                    <span>100+ Courses</span>
+                  </div>
+                </a>
+                <a class="category-item" href="#">
+                  <span class="category-icon bg-violet"><i class="bi bi-bar-chart"></i></span>
+                  <div>
+                    <strong>Business</strong>
+                    <span>150+ Courses</span>
+                  </div>
+                </a>
+                <a class="category-item" href="#">
+                  <span class="category-icon bg-teal"><i class="bi bi-camera"></i></span>
+                  <div>
+                    <strong>Photography</strong>
+                    <span>150+ Courses</span>
+                  </div>
+                </a>
+                <a class="category-item" href="#">
+                  <span class="category-icon bg-pink"><i class="bi bi-palette"></i></span>
+                  <div>
+                    <strong>Design & Art</strong>
+                    <span>120+ Courses</span>
+                  </div>
+                </a>
+                <a class="category-item" href="#">
+                  <span class="category-icon bg-emerald"><i class="bi bi-calculator"></i></span>
+                  <div>
+                    <strong>Accounting</strong>
+                    <span>150+ Courses</span>
+                  </div>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <ul class="navbar-nav mx-auto gap-3">
+          <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+          <li class="nav-item"><a class="nav-link active" href="course.html">Courses</a></li>
+          <li class="nav-item"><a class="nav-link" href="blog.html">Blog</a></li>
+          <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+        </ul>
+
+        <div class="d-flex align-items-center gap-3">
+          <button class="icon-btn nav-search-btn js-open-search d-none d-lg-inline-flex" type="button"><i class="bi bi-search"></i></button>
+          <a class="btn btn-outline-primary btn-sm px-3" href="log-in.html">Log In</a>
+          <a class="btn btn-primary btn-sm px-3" href="sign-up.html">Sign Up</a>
+        </div>
+      </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Search overlay -->
+  <div class="search-overlay" id="siteSearch" aria-hidden="true">
+    <div class="search-panel">
+      <button class="search-close js-close-search" type="button" aria-label="Close search">
+        <i class="bi bi-x-lg"></i>
+      </button>
+      <form class="search-form" id="siteSearchForm">
+        <input type="text" class="form-control form-control-lg" placeholder="Search by keyword or #" aria-label="Search" />
+        <button class="btn btn-primary btn-lg" type="submit"><i class="bi bi-search"></i></button>
+      </form>
+      <div class="search-hint">Type and press enter to search. This demo filters page cards.</div>
+    </div>
+  </div>
+
+  <!-- Course hero -->
+  <section class="course-detail-hero">
+    <div class="container-fluid px-4">
+      <nav class="breadcrumb-wrap" aria-label="breadcrumb">
+        <ol class="breadcrumb">
+          <li class="breadcrumb-item"><a href="index.html">Home</a></li>
+          <li class="breadcrumb-item active" aria-current="page">Course Details</li>
+        </ol>
+      </nav>
+      <h1 class="course-hero-title">The Complete Web Developer in 2024: Zero to Mastery</h1>
+      <div class="course-hero-meta">
+        <span><i class="bi bi-star-fill"></i> 4.5</span>
+        <span><i class="bi bi-people"></i> 62 Students</span>
+        <span><i class="bi bi-calendar4"></i> Last Updated 6/2024</span>
+        <span><i class="bi bi-person"></i> By William U.</span>
+        <span><i class="bi bi-tag"></i> Categories: Web Developments</span>
+      </div>
+    </div>
+  </section>
+    <!-- Course details -->
+  <section class="section-padding">
+    <div class="container-fluid px-4">
+      <div class="row g-4">
+        <div class="col-lg-8">
+          <div class="course-detail-cover mb-4">
+            <img src="https://images.unsplash.com/photo-1521737604893-d14cc237f11d?auto=format&fit=crop&w=1400&q=80" alt="Course cover" />
+          </div>
+
+          <div class="course-tabs mb-3" role="tablist" aria-label="Course sections">
+            <button class="course-tab active" type="button" data-tab="course-info" role="tab" aria-selected="true">Course Information</button>
+            <button class="course-tab" type="button" data-tab="course-content" role="tab" aria-selected="false">Course Content</button>
+            <button class="course-tab" type="button" data-tab="course-instructor" role="tab" aria-selected="false">Instructor</button>
+            <button class="course-tab" type="button" data-tab="course-review" role="tab" aria-selected="false">Review</button>
+          </div>
+          <div class="course-tabs-divider"></div>
+          <div class="course-tab-content active" id="course-info" role="tabpanel">
+            <div class="course-detail-card">
+              <div class="course-about">
+                <h2>About Course</h2>
+                <p>If filmmaking is your passion but you never went to film school you’ve come to the right place. Here, you will get hands-on experience and acquire skills that will open doors in the world of filmmaking — from early planning to final cut.</p>
+                <h3>Description</h3>
+                <p>You will be taught the full process of filmmaking starting from planning, filming, and editing. Not only that but you will learn how to make films that look way more expensive than they are without spending a whole lot of time or money on them.</p>
+                <p>This course will focus on a few different forms of films from video ads to movie trailers to travel vlogs, you name it.</p>
+                <p>In addition to that, we’ll also go over Adobe Premiere Pro in detail so that you can learn all that you need to know to become an editing genius. And, if you feel like you’re stuck on something you can always ask for help and I’ll reply as soon as possible.</p>
+                <p>With this course, you also have access to a whole lot of resources not only for reference but also to be made like aerial video shots, background music, fonts, and more. These all come with proper licensing so you can use them in your own production worry free.</p>
+
+                <div class="course-learn-box">
+                  <h6>What Will You Learn?</h6>
+                  <div class="course-learn-grid">
+                    <span><i class="bi bi-check2"></i> Learn the basics of computer programming</span>
+                    <span><i class="bi bi-check2"></i> Learn CSS</span>
+                    <span><i class="bi bi-check2"></i> Differences between ads, trailers, vlogs, etc</span>
+                    <span><i class="bi bi-check2"></i> Tools you need for best results</span>
+                    <span><i class="bi bi-check2"></i> Learn JavaScript</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="course-tab-content" id="course-content" role="tabpanel">
+            <div class="course-detail-card">
+              <h2>Course Content</h2>
+              <div class="course-content-list">
+                <div class="course-section open">
+                  <button class="course-section-head" type="button" aria-expanded="true">
+                    <strong>Introduction</strong>
+                    <span>3 Lectures . 9 min</span>
+                  </button>
+                  <div class="course-section-body">
+                    <div class="course-lesson">
+                      <div class="course-lesson-title">
+                        <i class="bi bi-play-circle"></i>
+                        <span>Introduction to the course</span>
+                      </div>
+                      <div class="course-lesson-meta">
+                        <a href="#">Preview</a>
+                        <span>9 min</span>
+                      </div>
+                    </div>
+                    <div class="course-lesson">
+                      <div class="course-lesson-title">
+                        <i class="bi bi-play-circle"></i>
+                        <span>Introduction to the course</span>
+                      </div>
+                      <div class="course-lesson-meta">
+                        <a href="#">Preview</a>
+                        <span>9 min</span>
+                      </div>
+                    </div>
+                    <div class="course-lesson">
+                      <div class="course-lesson-title">
+                        <i class="bi bi-play-circle"></i>
+                        <span>Introduction to the course</span>
+                      </div>
+                      <div class="course-lesson-meta">
+                        <i class="bi bi-lock"></i>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="course-section">
+                  <button class="course-section-head" type="button" aria-expanded="false">
+                    <strong>Learn to Storyboard</strong>
+                    <span>7 Lectures . 120 min</span>
+                  </button>
+                  <div class="course-section-body">
+                    <div class="course-lesson">
+                      <div class="course-lesson-title">
+                        <i class="bi bi-play-circle"></i>
+                        <span>Storyboarding fundamentals</span>
+                      </div>
+                      <div class="course-lesson-meta">
+                        <a href="#">Preview</a>
+                        <span>12 min</span>
+                      </div>
+                    </div>
+                    <div class="course-lesson">
+                      <div class="course-lesson-title">
+                        <i class="bi bi-play-circle"></i>
+                        <span>Shot types and angles</span>
+                      </div>
+                      <div class="course-lesson-meta">
+                        <span>18 min</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="course-section">
+                  <button class="course-section-head" type="button" aria-expanded="false">
+                    <strong>How to draw characters, layouts, and scenes</strong>
+                    <span>7 Lectures . 83 min</span>
+                  </button>
+                  <div class="course-section-body">
+                    <div class="course-lesson">
+                      <div class="course-lesson-title">
+                        <i class="bi bi-play-circle"></i>
+                        <span>Blocking and scene layout</span>
+                      </div>
+                      <div class="course-lesson-meta">
+                        <span>14 min</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="course-section">
+                  <button class="course-section-head" type="button" aria-expanded="false">
+                    <strong>1-point and 2-point perspective</strong>
+                    <span>7 Lectures . 72 min</span>
+                  </button>
+                  <div class="course-section-body">
+                    <div class="course-lesson">
+                      <div class="course-lesson-title">
+                        <i class="bi bi-play-circle"></i>
+                        <span>Perspective basics</span>
+                      </div>
+                      <div class="course-lesson-meta">
+                        <span>16 min</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="course-section">
+                  <button class="course-section-head" type="button" aria-expanded="false">
+                    <strong>Digital drawing application</strong>
+                    <span>7 Lectures . 90 min</span>
+                  </button>
+                  <div class="course-section-body">
+                    <div class="course-lesson">
+                      <div class="course-lesson-title">
+                        <i class="bi bi-play-circle"></i>
+                        <span>Brushes and layers</span>
+                      </div>
+                      <div class="course-lesson-meta">
+                        <span>20 min</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="course-tab-content" id="course-instructor" role="tabpanel">
+            <div class="course-detail-card">
+              <div class="instructor-card-large">
+                <img src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=500&q=80" alt="Instructor" />
+                <div>
+                  <h3 class="mb-1">William U.</h3>
+                  <p class="text-muted">Advanced Educator</p>
+                  <div class="instructor-meta">
+                    <span class="instructor-rating"><strong>4.5</strong> <i class="bi bi-star-fill"></i> <i class="bi bi-star-fill"></i> <i class="bi bi-star-fill"></i> <i class="bi bi-star-fill"></i> <i class="bi bi-star"></i></span>
+                    <span><i class="bi bi-people"></i> 1350 Students</span>
+                    <span><i class="bi bi-journal-text"></i> 26 Courses</span>
+                  </div>
+                  <p class="mt-3">William U. Peña, MBA, CISSP No. 349867, is a former college professor and the lead instructor at Dion Training Solutions.</p>
+                  <div class="instructor-follow">
+                    <span>Follow</span>
+                    <div class="d-flex gap-2">
+                      <a href="#"><i class="bi bi-facebook"></i></a>
+                      <a href="#"><i class="bi bi-instagram"></i></a>
+                      <a href="#"><i class="bi bi-linkedin"></i></a>
+                      <a href="#"><i class="bi bi-pinterest"></i></a>
+                      <a href="#"><i class="bi bi-youtube"></i></a>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="course-tab-content" id="course-review" role="tabpanel">
+            <div class="course-detail-card">
+              <div class="review-summary">
+                <div class="review-score">
+                  <div class="review-score-value">4.5</div>
+                  <div class="review-stars">
+                    <i class="bi bi-star-fill"></i>
+                    <i class="bi bi-star-fill"></i>
+                    <i class="bi bi-star-fill"></i>
+                    <i class="bi bi-star-fill"></i>
+                    <i class="bi bi-star"></i>
+                  </div>
+                  <div class="review-count">Total 2 Ratings</div>
+                </div>
+                <div class="review-bars">
+                  <div class="review-bar-row">
+                    <span>? 5</span>
+                    <div class="review-bar"><span style="width: 90%"></span></div>
+                    <span>25 Rating</span>
+                  </div>
+                  <div class="review-bar-row">
+                    <span>? 4</span>
+                    <div class="review-bar"><span style="width: 70%"></span></div>
+                    <span>20 Rating</span>
+                  </div>
+                  <div class="review-bar-row">
+                    <span>? 3</span>
+                    <div class="review-bar"><span style="width: 50%"></span></div>
+                    <span>5 Rating</span>
+                  </div>
+                  <div class="review-bar-row">
+                    <span>? 2</span>
+                    <div class="review-bar"><span style="width: 35%"></span></div>
+                    <span>2 Rating</span>
+                  </div>
+                  <div class="review-bar-row">
+                    <span>? 1</span>
+                    <div class="review-bar"><span style="width: 20%"></span></div>
+                    <span>1 Rating</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="review-list">
+                <div class="review-item">
+                  <img src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=200&q=80" alt="Reviewer" />
+                  <div class="review-content">
+                    <div class="review-head">
+                      <div>
+                        <strong>William U.</strong>
+                        <div class="review-stars small">
+                          <i class="bi bi-star-fill"></i>
+                          <i class="bi bi-star-fill"></i>
+                          <i class="bi bi-star-fill"></i>
+                          <i class="bi bi-star-fill"></i>
+                          <i class="bi bi-star"></i>
+                        </div>
+                      </div>
+                      <span class="review-time">a week ago</span>
+                    </div>
+                    <p>I still have a lot of studying to do using this course and the other practice exams, but so far it’s been great! I have not taken my Security+ exam as well, so I’ll update this at a later time.</p>
+                    <div class="review-actions">
+                      <button class="icon-btn" type="button"><i class="bi bi-hand-thumbs-up"></i></button>
+                      <button class="icon-btn" type="button"><i class="bi bi-heart"></i></button>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="review-item">
+                  <img src="https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=200&q=80" alt="Reviewer" />
+                  <div class="review-content">
+                    <div class="review-head">
+                      <div>
+                        <strong>William U.</strong>
+                        <div class="review-stars small">
+                          <i class="bi bi-star-fill"></i>
+                          <i class="bi bi-star-fill"></i>
+                          <i class="bi bi-star-fill"></i>
+                          <i class="bi bi-star-fill"></i>
+                          <i class="bi bi-star"></i>
+                        </div>
+                      </div>
+                      <span class="review-time">a week ago</span>
+                    </div>
+                    <p>I still have a lot of studying to do using this course and the other practice exams, but so far it’s been great! I have not taken my Security+ exam as well, so I’ll update this at a later time.</p>
+                    <div class="review-actions">
+                      <button class="icon-btn" type="button"><i class="bi bi-hand-thumbs-up"></i></button>
+                      <button class="icon-btn" type="button"><i class="bi bi-heart"></i></button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+                
+        <div class="col-lg-4">
+          <aside class="course-detail-sidebar">
+            <div class="sidebar-media">
+              <img src="https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&w=800&q=80" alt="Course preview" />
+              <button class="play-btn" type="button" aria-label="Play preview"><i class="bi bi-play-fill"></i></button>
+            </div>
+
+            <div class="sidebar-price-row">
+              <div class="course-detail-price">$39.99</div>
+              <span class="old-price">$79.99</span>
+              <span class="badge bg-soft-primary">-50%</span>
+            </div>
+            <div class="sale-note"><i class="bi bi-clock"></i> 3 days left at this price</div>
+
+            <button class="btn btn-primary w-100">Enroll Now</button>
+            <div class="guarantee">30-Day Money-Back Guarantee</div>
+
+            <div class="sidebar-section">
+              <h6>This course Includes:</h6>
+              <ul class="sidebar-list">
+                <li><span>Level</span><strong>Beginner</strong></li>
+                <li><span>Duration</span><strong>6 hours 56 mins</strong></li>
+                <li><span>Subject</span><strong>Web Development</strong></li>
+                <li><span>Update</span><strong>23 October, 2023</strong></li>
+                <li><span>Certificate</span><strong>Certificate of completion</strong></li>
+              </ul>
+            </div>
+
+            <div class="sidebar-section">
+              <h6>A course by</h6>
+              <div class="sidebar-avatars">
+                <div class="avatar-row">
+                  <img src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=120&q=80" alt="Instructor" />
+                  <div>
+                    <strong>Dr. Agnes Vu</strong>
+                    <div class="text-muted">Ph.D</div>
+                  </div>
+                </div>
+                <div class="avatar-row">
+                  <img src="https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=120&q=80" alt="Instructor" />
+                  <div>
+                    <strong>Mr. John Yu</strong>
+                    <div class="text-muted">MBA</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="sidebar-section">
+              <h6>Material includes</h6>
+              <ul class="sidebar-bullets">
+                <li>Flexible deadlines</li>
+                <li>Hours of live demos</li>
+                <li>Hours of video</li>
+                <li>20+ downloadable resources</li>
+              </ul>
+            </div>
+
+            <div class="sidebar-section">
+              <h6>Requirements</h6>
+              <ul class="sidebar-bullets">
+                <li>Access to Adobe Premiere Pro</li>
+                <li>Familiarity with computers and other devices</li>
+              </ul>
+            </div>
+
+            <div class="sidebar-section">
+              <h6>Tags</h6>
+              <div class="blog-detail-tags">
+                <a href="#">Course</a>
+                <a href="#">Design</a>
+                <a href="#">Web development</a>
+                <a href="#">Business</a>
+                <a href="#">UI/UX</a>
+                <a href="#">Financial</a>
+              </div>
+            </div>
+
+            <div class="sidebar-section">
+              <h6>Share</h6>
+              <div class="blog-detail-share">
+                <a href="#" aria-label="Share on Facebook"><i class="bi bi-facebook"></i></a>
+                <a href="#" aria-label="Share on Instagram"><i class="bi bi-instagram"></i></a>
+                <a href="#" aria-label="Share on LinkedIn"><i class="bi bi-linkedin"></i></a>
+                <a href="#" aria-label="Share on YouTube"><i class="bi bi-youtube"></i></a>
+              </div>
+            </div>
+
+            <div class="sidebar-section">
+              <h6>Audience</h6>
+              <ul class="sidebar-bullets">
+                <li>Suitable for beginners and intermediate</li>
+              </ul>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </div>
+        </div>
+    </div>
+  </section><!-- Footer -->
+      <footer id="contact" class="footer footer-light">
+    <div class="container-fluid px-4">
+      <div class="row g-4">
+        <div class="col-lg-4">
+          <div class="d-flex align-items-center gap-2 mb-3 footer-logo">
+            <div class="logo-mark"></div>
+            <span class="logo-text">EduuSpark</span>
+          </div>
+          <p>We are passionate education dedicated to providing high-quality resources learners all backgrounds.</p>
+          <div class="footer-contact">
+            <div><i class="bi bi-geo-alt"></i> Yarra Park, Melbourne, Australia</div>
+            <div><i class="bi bi-telephone"></i> <a href="tel:+61485826710">+(61) 485-826-710</a></div>
+          </div>
+        </div>
+        <div class="col-6 col-lg-2">
+          <h6>Quick Links</h6>
+          <ul class="list-unstyled">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="course.html">Courses</a></li>
+            <li><a href="pricing.html">Pricing</a></li>
+            <li><a href="blog.html">Blog</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </div>
+        <div class="col-6 col-lg-2">
+          <h6>Explore</h6>
+          <ul class="list-unstyled">
+            <li><a href="admin-dashboard.html">Admin Dashboard</a></li>
+            <li><a href="coming-soon.html">Coming Soon</a></li>
+            <li><a href="404.html">404 Page</a></li>
+            <li><a href="maintenance.html">Maintenance</a></li>
+            <li><a href="log-in.html">Log In</a></li>
+            <li><a href="sign-up.html">Sign Up</a></li>
+          </ul>
+        </div>
+
+        <div class="col-lg-4">
+          <h6>Newsletter</h6>
+          <p>Subscribe Our newsletter get update our new course</p>
+          <form class="footer-newsletter" action="#">
+            <input type="email" class="form-control" placeholder="Enter Your Email" />
+            <button class="btn btn-primary" type="submit">Subscribe</button>
+          </form>
+          <label class="footer-consent"><input type="checkbox" /> I agree to the terms of use and privacy policy.</label>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>Copyright &copy; 2024 All Rights Reserved by EduuSpark</span>
+        <div class="d-flex gap-3 footer-social">
+          <a href="#"><i class="bi bi-facebook"></i></a>
+          <a href="#"><i class="bi bi-instagram"></i></a>
+          <a href="#"><i class="bi bi-linkedin"></i></a>
+          <a href="#"><i class="bi bi-pinterest"></i></a>
+          <a href="#"><i class="bi bi-youtube"></i></a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
