@@ -402,42 +402,60 @@ $(function () {
     var $catDots = $catControls.find(".cat-dots");
     var $catPrev = $catControls.find(".cat-prev");
     var $catNext = $catControls.find(".cat-next");
+    var scrollEl = $catScroll.get(0);
+    var originalCount = $catCards.length;
     var originalWidth = 0;
+    var originalOffsets = [];
+    var baseOffset = 0;
 
-    $catCards.each(function () {
-      originalWidth += $(this).outerWidth(true);
-    });
-
-    if (originalWidth) {
-      $catCards.clone().appendTo($catScroll);
+    if (originalCount) {
+      $catCards.clone().addClass("is-clone").prependTo($catScroll);
+      $catCards.clone().addClass("is-clone").appendTo($catScroll);
+      scrollEl.scrollLeft = scrollEl.scrollWidth / 3;
     }
+
+    function updateLoopMetrics() {
+      var $allCards = $catScroll.find(".category-card");
+      if (!originalCount || $allCards.length < originalCount * 2) return;
+      var middleStart = originalCount;
+      baseOffset = $allCards.get(middleStart).offsetLeft;
+      var nextBase = $allCards.get(middleStart + originalCount).offsetLeft;
+      originalWidth = Math.max(1, nextBase - baseOffset);
+      originalOffsets = [];
+      for (var i = 0; i < originalCount; i += 1) {
+        originalOffsets.push($allCards.get(middleStart + i).offsetLeft - baseOffset);
+      }
+    }
+
+    updateLoopMetrics();
 
     $catDots.empty();
     $catCards.each(function (idx) {
       var $dot = $('<button class="cat-dot" type="button" aria-label="Go to category ' + (idx + 1) + '"></button>');
       $dot.on("click", function () {
-        var target = $catCards.get(idx).offsetLeft;
-        $catScroll.get(0).scrollTo({ left: target, behavior: "smooth" });
+        var target = baseOffset + (originalOffsets[idx] || 0);
+        scrollEl.scrollTo({ left: target, behavior: "smooth" });
       });
       $catDots.append($dot);
     });
 
     function getStep() {
-      if ($catCards.length < 2) return $catCards.first().outerWidth(true) || 240;
-      var first = $catCards.get(0).offsetLeft;
-      var second = $catCards.get(1).offsetLeft;
-      return Math.max(1, second - first);
+      if (originalOffsets.length > 1) {
+        return Math.max(1, originalOffsets[1] - originalOffsets[0]);
+      }
+      return $catCards.first().outerWidth(true) || 240;
     }
 
     function setActiveDot() {
-      var scrollLeft = $catScroll.get(0).scrollLeft;
+      var scrollLeft = scrollEl.scrollLeft;
       if (originalWidth) {
         scrollLeft = scrollLeft % originalWidth;
+        if (scrollLeft < 0) scrollLeft += originalWidth;
       }
       var closest = 0;
       var minDiff = Infinity;
-      $catCards.each(function (idx, el) {
-        var diff = Math.abs(el.offsetLeft - scrollLeft);
+      originalOffsets.forEach(function (offset, idx) {
+        var diff = Math.abs(offset - scrollLeft);
         if (diff < minDiff) {
           minDiff = diff;
           closest = idx;
@@ -448,21 +466,23 @@ $(function () {
 
     $catPrev.on("click", function () {
       var step = getStep();
-      var current = $catScroll.get(0).scrollLeft;
-      $catScroll.get(0).scrollTo({ left: current - step, behavior: "smooth" });
+      var current = scrollEl.scrollLeft;
+      scrollEl.scrollTo({ left: current - step, behavior: "smooth" });
     });
 
     $catNext.on("click", function () {
       var step = getStep();
-      var current = $catScroll.get(0).scrollLeft;
-      $catScroll.get(0).scrollTo({ left: current + step, behavior: "smooth" });
+      var current = scrollEl.scrollLeft;
+      scrollEl.scrollTo({ left: current + step, behavior: "smooth" });
     });
 
     $catScroll.on("scroll", function () {
       if (originalWidth) {
-        var current = $catScroll.get(0).scrollLeft;
-        if (current >= originalWidth) {
-          $catScroll.get(0).scrollLeft = current - originalWidth;
+        var current = scrollEl.scrollLeft;
+        if (current <= 0) {
+          scrollEl.scrollLeft = current + originalWidth;
+        } else if (current >= originalWidth * 2) {
+          scrollEl.scrollLeft = current - originalWidth;
         }
       }
       window.requestAnimationFrame(setActiveDot);
@@ -474,7 +494,10 @@ $(function () {
       this.scrollLeft += delta;
     });
 
-    $(window).on("resize", setActiveDot);
+    $(window).on("resize", function () {
+      updateLoopMetrics();
+      setActiveDot();
+    });
     setActiveDot();
   }
 });

@@ -321,6 +321,11 @@ h4 { font-size: var(--h4-size); font-weight: 500; }
   }
 }
 
+/* Hide search icon inside mobile offcanvas actions */
+.offcanvas .nav-search-btn {
+  display: none !important;
+}
+
 [data-theme="dark"] .offcanvas {
   background: #0f0d1f;
   color: #f1f1f6;
@@ -3787,6 +3792,11 @@ h4 { font-size: var(--h4-size); font-weight: 500; }
   .nav-search-btn {
     display: inline-grid !important;
   }
+}
+
+/* Keep search icon hidden inside offcanvas on mobile (even in dark theme) */
+[data-theme="dark"] .offcanvas .nav-search-btn {
+  display: none !important;
 }
 
 [data-theme="dark"] .course-section-head,
